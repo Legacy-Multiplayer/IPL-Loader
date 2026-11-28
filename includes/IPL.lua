@@ -1,5 +1,46 @@
 -- San Andreas text IPL objects, optional vehicles/pickups and IDE registration.
+---@class IPL.Placement
+---@field kind 'object'|'vehicle'|'pickup'
+---@field x number
+---@field y number
+---@field z number
+---@field interior integer
+---@field line integer
+---@field model? integer
+---@field name? string
+---@field code? integer
+---@field rx? number
+---@field ry? number
+---@field rz? number
+---@field heading? number
+---@field color1? integer
+---@field color2? integer
+---@field lod? integer
+
+---@class IPL.Options
+---@field offset? {x?: number, y?: number, z?: number}
+---@field dimension? integer
+---@field interior? integer
+---@field drawDistance? number
+---@field batchSize? integer
+---@field skipLOD? boolean
+---@field models? table<integer|string, integer>
+---@field ide? IDE.Catalogue
+---@field vehicles? boolean
+---@field vehicleModels? table<integer, integer>
+---@field vehicleRespawnDelay? integer
+---@field pickups? table<integer, {model: integer, type: integer}>
+
 local IPL = {}
+---@class IPL.Map
+---@field objects integer[]
+---@field vehicles integer[]
+---@field pickups integer[]
+---@field entries IPL.Placement[]
+---@field total integer
+---@field filtered integer
+---@field state 'idle'|'loading'|'spawned'|'failed'
+---@field error? string
 local Map = {}
 Map.__index = Map
 
@@ -17,6 +58,11 @@ end
 
 -- SA IPL stores the conjugate quaternion. Extract GTA's Z-X-Y Euler angles,
 -- not the usual XYZ angles: createWorldObject ultimately uses SetRotate(x,y,z).
+---@param qx number
+---@param qy number
+---@param qz number
+---@param qw number
+---@return number rx, number ry, number rz
 function IPL.rotation(qx, qy, qz, qw)
     for _, value in ipairs({qx, qy, qz, qw}) do
         assert(finite(value), "quaternion components must be finite numbers")
@@ -52,6 +98,9 @@ local function scanRecord(line, format, count, commaRequired)
 end
 
 -- Parse separately from spawning, so malformed input never leaves half a map.
+---@param text string
+---@param source? string
+---@return IPL.Placement[]? placements, string? problem
 function IPL.parse(text, source)
     source = source or "<IPL>"
     if type(sscanfTable) ~= "function" then
@@ -151,6 +200,8 @@ function Map:destroy()
     self.next = 1
 end
 
+---@param onComplete? fun(map: IPL.Map, success: boolean, problem?: string)
+---@return boolean success, string? problem
 function Map:spawn(onComplete)
     if self.state == "loading" or self.state == "spawned" then return false, "map is already active" end
     if onComplete ~= nil and type(onComplete) ~= "function" then return false, "callback must be a function" end
@@ -207,6 +258,9 @@ function Map:spawn(onComplete)
     return true
 end
 
+---@param path string
+---@param options? IPL.Options
+---@return IPL.Map? map, string? problem
 function IPL.load(path, options)
     options = options or {}
     if type(path) ~= "string" or path == "" then return nil, "missing IPL path" end
@@ -285,6 +339,9 @@ function IPL.load(path, options)
         drawDistance=distance, batchSize=batchSize}, Map)
 end
 
+---@param path string
+---@param options IDE.Options
+---@return IDE.Catalogue? catalogue, string? problem
 function IPL.registerIDE(path, options)
     return require("IDE").register(path, options)
 end

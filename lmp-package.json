@@ -1,0 +1,8 @@
+{
+  "schema": 1,
+  "repository": "Legacy-Multiplayer/IPL-Loader",
+  "kind": "include",
+  "dependencies": {
+    "Legacy-Multiplayer/Addon-Sscanf": "^1.0.1"
+  }
+}

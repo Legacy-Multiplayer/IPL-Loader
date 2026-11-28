@@ -24,6 +24,18 @@ imports when upgrading so they also work on Linux.
 
 ## Installation
 
+With Lua Integration's LMP command:
+
+```text
+lmp install Legacy-Multiplayer/IPL-Loader:<version>
+```
+
+LMP installs `IPL.lua` and `IDE.lua` into `includes/` and resolves Addon-Sscanf
+for the selected platform. Add `--examples` to install the example scripts.
+The includes contain parameter and return annotations for editor hints.
+
+For manual installation:
+
 **Requires [Addon-Sscanf](https://github.com/Legacy-Multiplayer/Addon-Sscanf/releases).**
 Install `Addon-Sscanf.dll` (Windows) or `Addon-Sscanf.so` (Linux) in the server's
 `addons/` folder and restart the server. IPL and IDE records use its native

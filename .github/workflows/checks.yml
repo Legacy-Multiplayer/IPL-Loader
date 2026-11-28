@@ -5,6 +5,7 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+  workflow_call:
 
 permissions:
   contents: read
@@ -33,3 +34,5 @@ jobs:
           luac5.4 -p tests/check-features.lua
       - name: Run checks
         run: python3 .github/scripts/run-checks.py
+      - name: Check release packaging
+        run: python3 .github/scripts/package_release.py --tag v0.0.0-check

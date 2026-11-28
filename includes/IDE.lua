@@ -1,4 +1,21 @@
 -- Optional object-definition registration for the IPL loader.
+---@class IDE.Definition
+---@field id integer
+---@field name string
+---@field txd string
+---@field drawDistance number
+---@field line integer
+
+---@class IDE.Options
+---@field firstModelId integer
+---@field baseModel? integer
+---@field assetPath string
+
+---@class IDE.Catalogue
+---@field models table<integer|string, integer>
+---@field drawDistances table<integer, number>
+---@field definitions IDE.Definition[]
+
 local IDE = {}
 
 local recordFormats = {
@@ -25,6 +42,9 @@ local function read(path)
     return content
 end
 
+---@param text string
+---@param source? string
+---@return IDE.Definition[]? definitions, string? problem
 function IDE.parse(text, source)
     source = source or "<IDE>"
     if type(sscanfTable) ~= "function" then
@@ -89,6 +109,9 @@ function IDE.parse(text, source)
     return entries
 end
 
+---@param path string
+---@param options IDE.Options
+---@return IDE.Catalogue? catalogue, string? problem
 function IDE.register(path, options)
     options = options or {}
     if type(path) ~= "string" or path == "" or type(options) ~= "table" then return nil, "IDE path and options table are required" end
