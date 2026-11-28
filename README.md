@@ -27,7 +27,7 @@ imports when upgrading so they also work on Linux.
 With Lua Integration's LMP command:
 
 ```text
-lmp install Legacy-Multiplayer/IPL-Loader:<version>
+lmp install Legacy-Multiplayer/IPL-Loader:v1.1.3
 ```
 
 LMP installs `IPL.lua` and `IDE.lua` into `includes/` and resolves Addon-Sscanf
@@ -52,13 +52,14 @@ somewhere your script can read, such as `resources/maps`:
 
 ```text
 server/
-â”œâ”€â”€ includes/
-â”‚   â””â”€â”€ IPL.lua
-â”œâ”€â”€ main/
-â”‚   â””â”€â”€ main.lua
-â””â”€â”€ resources/
-    â””â”€â”€ maps/
-        â””â”€â”€ grove-demo.ipl
+|-- includes/
+|   |-- IPL.lua
+|   `-- IDE.lua
+|-- main/
+|   `-- main.lua
+`-- resources/
+    `-- maps/
+        `-- grove-demo.ipl
 ```
 
 The server must expose `sscanfTable`, `createWorldObject`, `removeWorldObject`, `createTimer`
@@ -203,7 +204,7 @@ kept unchanged. An explicit `models` option retains its existing strict mapping
 behavior and takes precedence.
 
 Supported IDE entries are static `objs` definitions with zero native flags,
-including the optional 1â€“3 mesh-distance form. Nonempty `tobj` sections are
+including the optional 1–3 mesh-distance form. Nonempty `tobj` sections are
 rejected; other IDE sections are ignored. File names must match the IDE names
 on case-sensitive systems. COL collections must be split into one model per
 file beforehand. This helper does not convert DFF/TXD/COL data.

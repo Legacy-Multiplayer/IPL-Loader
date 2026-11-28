@@ -32,4 +32,4 @@ jobs:
             echo 'Choose a new tag; existing releases are preserved.'
             exit 1
           fi
-          gh release create "$RELEASE_TAG" dist/* --draft --target "$GITHUB_SHA" --title "IPL Loader $RELEASE_TAG" --generate-notes
+          gh release create "$RELEASE_TAG" dist/* --draft --target "$GITHUB_SHA" --title "IPL Loader $RELEASE_TAG" --notes-file .github/RELEASE_NOTES.md

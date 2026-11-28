@@ -1,4 +1,9 @@
-The utility files now live in `includes/` in the repository and release ZIP.
+# IPL Loader v1.1.3
 
-Copy that folder into your server. The capitalized `require` names stay unchanged.
-Examples, documentation, packaging and Linux checks use the new layout.
+- Add parameter and return hints to IPL.lua and IDE.lua.
+- Install Addon-Sscanf automatically as a dependency.
+- Add checksummed LMP package metadata.
+
+```text
+lmp install Legacy-Multiplayer/IPL-Loader:v1.1.3
+```
